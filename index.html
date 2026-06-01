@@ -89,25 +89,124 @@
   }
   h2{font-size:clamp(1.45rem,3vw,2.25rem);margin:0 0 12px;color:#2f4d72}
   h3{margin:12px 0 7px;color:#31465f}
-  .hero-image{
-    border-radius:24px;
-    border:2px dashed rgba(35,50,70,.22);
-    background:linear-gradient(135deg,#f7fbff,#fffaf0);
-    min-height:290px;
+  .visual-map{
     display:grid;
-    place-items:center;
-    text-align:center;
-    padding:24px;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:16px;
+  }
+  .visual-panel{
+    border-radius:24px;
+    padding:20px;
+    min-height:390px;
+    border:1px solid rgba(35,50,70,.12);
+    box-shadow:0 8px 18px rgba(35,50,70,.08);
+    position:relative;
     overflow:hidden;
   }
-  .hero-image img{
-    width:100%;
-    max-height:560px;
-    object-fit:contain;
-    border-radius:20px;
-    box-shadow:0 8px 20px rgba(35,50,70,.12);
+  .visual-panel h3{font-size:1.45rem;margin-top:0}
+  .functional-panel{background:linear-gradient(180deg,#e5f6ff,#f7fcff)}
+  .conflict-panel{background:linear-gradient(180deg,#ffe5e5,#fff8f3)}
+  .symbolic-panel{background:linear-gradient(180deg,#e8f8ed,#f7fff9)}
+  .visual-icon{
+    font-size:3.2rem;
+    display:block;
+    text-align:center;
+    margin:2px 0 8px;
   }
-  .image-note{max-width:760px;color:var(--muted)}
+  .puzzle-area{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin:16px 0;
+  }
+  .piece{
+    min-height:60px;
+    border-radius:18px;
+    display:grid;
+    place-items:center;
+    font-weight:900;
+    color:#233246;
+    border:2px solid rgba(35,50,70,.16);
+    box-shadow:0 5px 12px rgba(35,50,70,.08);
+  }
+  .piece:nth-child(1){background:#bfe7ff}
+  .piece:nth-child(2){background:#dff6cf}
+  .piece:nth-child(3){background:#fff0aa}
+  .piece:nth-child(4){background:#d9d0ff}
+  .scale{
+    margin:18px auto 12px;
+    width:220px;
+    max-width:100%;
+    height:125px;
+    position:relative;
+  }
+  .scale .beam{
+    position:absolute;
+    left:25px;right:25px;top:42px;height:9px;
+    background:#8b2f2f;
+    transform:rotate(-6deg);
+    border-radius:999px;
+  }
+  .scale .post{
+    position:absolute;
+    left:50%;top:25px;transform:translateX(-50%);
+    width:10px;height:90px;background:#8b2f2f;border-radius:999px;
+  }
+  .scale .base{
+    position:absolute;
+    left:50%;bottom:0;transform:translateX(-50%);
+    width:95px;height:14px;background:#8b2f2f;border-radius:999px;
+  }
+  .pan{
+    position:absolute;
+    width:78px;
+    height:40px;
+    border-radius:0 0 38px 38px;
+    display:grid;
+    place-items:center;
+    color:white;
+    font-weight:900;
+    font-size:.88rem;
+  }
+  .pan.left{left:6px;top:58px;background:#b33a3a}
+  .pan.right{right:6px;top:45px;background:#d06b3f}
+  .fist{
+    text-align:center;
+    font-size:3rem;
+    margin-top:4px;
+  }
+  .bubble-area{
+    position:relative;
+    min-height:170px;
+    margin:12px 0;
+  }
+  .bubble{
+    position:absolute;
+    padding:10px 12px;
+    border-radius:18px;
+    background:white;
+    border:2px solid rgba(35,50,70,.14);
+    font-weight:800;
+    box-shadow:0 5px 12px rgba(35,50,70,.08);
+  }
+  .b1{left:3%;top:8%;background:#fff3c7}
+  .b2{right:4%;top:20%;background:#e9e4ff}
+  .b3{left:23%;bottom:8%;background:#dff1ff}
+  .people-row{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    font-size:2.1rem;
+    margin-top:18px;
+  }
+  .callout{
+    background:rgba(255,255,255,.8);
+    border-left:6px solid #243b63;
+    border-radius:16px;
+    padding:13px;
+    margin-top:14px;
+  }
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .card{
     border-radius:20px;
@@ -166,7 +265,6 @@
     background:#f7f4ff;
     min-height:122px;
   }
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   .scenario-box{
     background:#fffaf0;
     border:1px solid rgba(35,50,70,.12);
@@ -197,8 +295,9 @@
   }
   .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
   .small{font-size:.92rem;color:var(--muted)}
-  @media(max-width:880px){
-    .grid,.two{grid-template-columns:1fr}
+  @media(max-width:920px){
+    .grid,.visual-map{grid-template-columns:1fr}
+    .visual-panel{min-height:auto}
   }
   @media print{
     .tracker,button,.actions{display:none!important}
@@ -236,20 +335,52 @@
   </div>
 
   <section>
-    <h2>1. Visual Overview</h2>
-    <p>This is where your detailed theory image can go after you upload it to Imgur. Replace the placeholder image link in the code with your Imgur direct image link.</p>
-    <div class="hero-image" id="visualBox">
-      <div class="image-note">
-        <h3>Image Link Added</h3>
-        <p>The Imgur album/page link is included below. If the image does not display inside Canvas, use Imgur’s direct image address instead. The direct image address usually starts with <strong>https://i.imgur.com/</strong> and ends in <strong>.png</strong>, <strong>.jpg</strong>, or <strong>.jpeg</strong>.</p>
-        <p><a href="https://imgur.com/a/eZkJTG5" target="_blank" rel="noopener">Open the theory image on Imgur</a></p>
-        <img src="https://imgur.com/a/eZkJTG5" alt="Infographic showing the three major sociological perspectives: structural functionalism, conflict theory, and symbolic interactionism." onerror="this.style.display='none'; document.getElementById('imgFallback').style.display='block';">
-        <div id="imgFallback" style="display:none; padding:16px; border-radius:18px; background:#fff3c7; border:1px solid rgba(35,50,70,.14);">
-          <p><strong>Canvas/Image note:</strong> This Imgur page link may not render as an image here. Replace the image source in the HTML with the direct image link from Imgur.</p>
-          <p>Look for a link like: <strong>https://i.imgur.com/IMAGEID.png</strong></p>
+    <h2>1. Visual Overview: Three Ways to See Society</h2>
+    <p>Each perspective is like a different lens. Sociologists can look at the same social issue and ask different questions.</p>
+    <div class="visual-map">
+      <div class="visual-panel functional-panel">
+        <span class="visual-icon">🧩</span>
+        <h3>Structural Functionalism</h3>
+        <p><strong>Society is a system.</strong> Different parts work together to create order, stability, and cooperation.</p>
+        <div class="puzzle-area" aria-label="Puzzle pieces representing institutions">
+          <div class="piece">Family</div>
+          <div class="piece">School</div>
+          <div class="piece">Government</div>
+          <div class="piece">Economy</div>
         </div>
-        <button id="markImage">I reviewed the visual overview</button>
+        <div class="callout"><strong>Question:</strong> How does this help society function?</div>
       </div>
+
+      <div class="visual-panel conflict-panel">
+        <span class="visual-icon">⚔️</span>
+        <h3>Conflict Theory</h3>
+        <p><strong>Society involves struggle.</strong> Groups compete over power, resources, opportunities, and control.</p>
+        <div class="scale" aria-label="Unequal scale representing power and inequality">
+          <div class="beam"></div>
+          <div class="post"></div>
+          <div class="base"></div>
+          <div class="pan left">Power</div>
+          <div class="pan right">Access</div>
+        </div>
+        <div class="fist">✊</div>
+        <div class="callout"><strong>Question:</strong> Who benefits, who is harmed, and who has power?</div>
+      </div>
+
+      <div class="visual-panel symbolic-panel">
+        <span class="visual-icon">💬</span>
+        <h3>Symbolic Interactionism</h3>
+        <p><strong>Society is built through meaning.</strong> People create reality through symbols, language, labels, and everyday interactions.</p>
+        <div class="bubble-area" aria-label="Speech bubbles representing shared meaning">
+          <div class="bubble b1">What does it mean?</div>
+          <div class="bubble b2">How do others see me?</div>
+          <div class="bubble b3">What symbols matter?</div>
+        </div>
+        <div class="people-row">🧑🏽‍🎓 🧑🏻‍🏫 🧑🏿‍💼 🧑🏼‍🔧</div>
+        <div class="callout"><strong>Question:</strong> What meanings do people create through interaction?</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="markImage">I reviewed the visual overview</button>
     </div>
   </section>
 
